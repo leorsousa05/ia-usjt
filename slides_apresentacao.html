@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A3 IA - Comitê de Classificadores</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.min.css">
+    <style>
+        :root { --r-background-color: #f7f9fc; }
+        .reveal h1, .reveal h2, .reveal h3 { color: #003366; }
+        .reveal section img { border: none; box-shadow: none; }
+        .reveal table { font-size: 0.55em; width: 100%; }
+        .reveal table th { background: #003366; color: #fff; }
+        .reveal table td, .reveal table th { padding: 8px; border: 1px solid #ccc; text-align: center; }
+        .small { font-size: 0.7em; }
+    </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section>
+    <h1>Comitê de Classificadores</h1>
+    <h3>Predição de Doença Cardíaca</h3>
+    <p><strong>Universidade São Judas Tadeu</strong><br>Disciplina: Inteligência Artificial<br>Avaliação A3 – Projeto Prático</p>
+    <p class="small">Apresentação: 09/06/2026</p>
+</section>
+
+<section>
+    <h2>1. Introdução</h2>
+    <ul>
+        <li>Doença cardíaca é uma das principais causas de mortalidade mundial.</li>
+        <li>Predição precoce permite intervenções médicas mais rápidas.</li>
+        <li>Objetivo: construir e avaliar um <strong>comitê de classificadores</strong> para predição.</li>
+        <li>Comparar modelos individuais com ensembles.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>2. Base de Dados</h2>
+    <ul>
+        <li><strong>Heart Disease UCI (Cleveland)</strong></li>
+        <li>303 registros e 14 atributos</li>
+        <li>Disponível no Kaggle e UCI ML Repository</li>
+        <li>Problema de <strong>classificação binária</strong></li>
+        <li>Justificativa: dados clínicos interpretáveis e amplamente utilizados academicamente</li>
+    </ul>
+</section>
+
+<section>
+    <h2>3. Definição do Problema</h2>
+    <p><strong>Target:</strong> presença de doença cardíaca</p>
+    <ul>
+        <li>0 = sem doença</li>
+        <li>1 = com doença</li>
+    </ul>
+    <p><strong>Features:</strong> idade, sexo, dor no peito, pressão, colesterol, glicemia, ECG, frequência cardíaca, angina, depressão ST, vasos coloridos, talassemia.</p>
+</section>
+
+<section>
+    <h2>4. Pré-processamento</h2>
+    <ul>
+        <li>Tratamento de valores ausentes (<code>?</code> → mediana)</li>
+        <li>Conversão da target para binário</li>
+        <li>Divisão treino/teste: 80/20 estratificada</li>
+        <li>Padronização com <code>StandardScaler</code></li>
+        <li>EDA: estatísticas, distribuição da target e correlação</li>
+    </ul>
+</section>
+
+<section>
+    <h2>5. Modelos Individuais</h2>
+    <ul>
+        <li>K-Nearest Neighbors (KNN)</li>
+        <li>Naive Bayes Gaussiano</li>
+        <li>Support Vector Machine (SVM)</li>
+        <li>Rede Neural MLP</li>
+        <li>Árvore de Decisão</li>
+    </ul>
+    <p class="small">Todos treinados com dados padronizados e avaliados separadamente.</p>
+</section>
+
+<section>
+    <h2>6. Comitê de Classificadores</h2>
+    <ul>
+        <li><strong>Hard Voting:</strong> votação majoritária entre classes.</li>
+        <li><strong>Soft Voting:</strong> média ponderada das probabilidades (pesos = acurácia de treino).</li>
+        <li>Estratégia justificada pela robustez e pelo equilíbrio entre modelos.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>7. Resultados</h2>
+    <table>
+        <tr><th>Modelo</th><th>Acurácia</th><th>Precisão</th><th>Recall</th><th>F1</th></tr>
+        <tr><td>KNN</td><td>0,8852</td><td>0,8000</td><td>1,0000</td><td>0,8889</td></tr>
+        <tr><td>Naive Bayes</td><td>0,8689</td><td>0,7941</td><td>0,9643</td><td>0,8710</td></tr>
+        <tr><td>SVM</td><td>0,8525</td><td>0,8065</td><td>0,8929</td><td>0,8475</td></tr>
+        <tr><td>Rede Neural MLP</td><td>0,8525</td><td>0,7714</td><td>0,9643</td><td>0,8571</td></tr>
+        <tr><td>Árvore de Decisão</td><td>0,7705</td><td>0,7059</td><td>0,8571</td><td>0,7742</td></tr>
+        <tr><td>Comitê Hard</td><td>0,8361</td><td>0,7647</td><td>0,9286</td><td>0,8387</td></tr>
+        <tr><td>Comitê Soft</td><td>0,8361</td><td>0,7500</td><td>0,9643</td><td>0,8438</td></tr>
+    </table>
+</section>
+
+<section>
+    <h2>8. Discussão</h2>
+    <ul>
+        <li><strong>Melhor modelo individual:</strong> KNN (acurácia 0,8852).</li>
+        <li>Comitês não superaram o KNN em acurácia, mas apresentaram maior robustez.</li>
+        <li>Comitê Soft Voting obteve o maior recall (0,9643).</li>
+        <li>Importante em saúde: minimizar falsos negativos.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>9. Conclusão</h2>
+    <ul>
+        <li>Pipeline completo de IA construído e validado.</li>
+        <li>Cinco classificadores individuais e dois comitês implementados.</li>
+        <li>Resultados demonstram potencial de apoio à decisão médica.</li>
+        <li>Melhorias futuras: validação cruzada, ajuste de hiperparâmetros, técnicas de balanceamento e modelos avançados.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Obrigado!</h2>
+    <p>Dúvidas?</p>
+    <p class="small">Notebook, relatório e código disponíveis na entrega.</p>
+</section>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.min.js"></script>
+<script>
+    Reveal.initialize({
+        hash: true,
+        slideNumber: 'c/t',
+        transition: 'slide'
+    });
+</script>
+</body>
+</html>
