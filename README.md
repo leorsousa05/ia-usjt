@@ -54,7 +54,23 @@ jupyter nbconvert --to html projeto_comite_classificadores.ipynb
 
 ### Abrir os slides
 
-Abra o arquivo `slides_apresentacao.html` diretamente em qualquer navegador web.
+> ⚠️ **Não abra o arquivo diretamente pelo disco** (`file://`), pois o navegador bloqueia recursos externos e extensões podem causar erros. Use um servidor local.
+
+#### Opção 1: via terminal
+
+```bash
+python3 -m http.server 8000
+```
+
+Depois acesse: **http://localhost:8000/slides_apresentacao.html**
+
+#### Opção 2: script automático
+
+```bash
+python3 abrir_slides.py
+```
+
+Esse comando inicia o servidor e abre o navegador automaticamente.
 
 ---
 
