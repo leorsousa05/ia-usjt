@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heart-disease-classifier"
+version = "1.0.0"
+description = "Comitê de classificadores para predição de doença cardíaca — A3 IA USJT"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas==2.2.2",
+    "numpy==1.26.4",
+    "scikit-learn==1.5.2",
+    "matplotlib==3.9.2",
+    "seaborn==0.13.2",
+    "jupyter==1.1.1",
+    "nbformat==5.10.4",
+    "fpdf2==2.8.3",
+    "requests==2.32.3",
+    "jinja2==3.1.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

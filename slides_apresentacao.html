@@ -55,26 +55,28 @@
         <li>0 = sem doença</li>
         <li>1 = com doença</li>
     </ul>
-    <p><strong>Features:</strong> idade, sexo, dor no peito, pressão, colesterol, glicemia, ECG, frequência cardíaca, angina, depressão ST, vasos coloridos, talassemia.</p>
+    <p><strong>Features:</strong> age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal.</p>
 </section>
 
 <section>
     <h2>4. Pré-processamento</h2>
     <ul>
-        <li>Tratamento de valores ausentes (<code>?</code> → mediana)</li>
-        <li>Conversão da target para binário</li>
-        <li>Divisão treino/teste: 80/20 estratificada</li>
-        <li>Padronização com <code>StandardScaler</code></li>
-        <li>EDA: estatísticas, distribuição da target e correlação</li>
+        <li>Validação das colunas esperadas do dataset Cleveland</li>
+        <li>Substituição do marcador de ausência '?' por NaN</li>
+        <li>Coerção de todas as colunas para valores numéricos</li>
+        <li>Imputação de valores faltantes pela mediana de cada coluna</li>
+        <li>Binarização do target (0 = sem doença, 1 = com doença)</li>
+        <li>Divisão estratificada em treino/teste</li>
+        <li>Padronização das features com StandardScaler</li>
     </ul>
 </section>
 
 <section>
     <h2>5. Modelos Individuais</h2>
     <ul>
-        <li>K-Nearest Neighbors (KNN)</li>
-        <li>Naive Bayes Gaussiano</li>
-        <li>Support Vector Machine (SVM)</li>
+        <li>KNN</li>
+        <li>Naive Bayes</li>
+        <li>SVM</li>
         <li>Rede Neural MLP</li>
         <li>Árvore de Decisão</li>
     </ul>
@@ -93,24 +95,76 @@
 <section>
     <h2>7. Resultados</h2>
     <table>
-        <tr><th>Modelo</th><th>Acurácia</th><th>Precisão</th><th>Recall</th><th>F1</th></tr>
-        <tr><td>KNN</td><td>0,8852</td><td>0,8000</td><td>1,0000</td><td>0,8889</td></tr>
-        <tr><td>Naive Bayes</td><td>0,8689</td><td>0,7941</td><td>0,9643</td><td>0,8710</td></tr>
-        <tr><td>SVM</td><td>0,8525</td><td>0,8065</td><td>0,8929</td><td>0,8475</td></tr>
-        <tr><td>Rede Neural MLP</td><td>0,8525</td><td>0,7714</td><td>0,9643</td><td>0,8571</td></tr>
-        <tr><td>Árvore de Decisão</td><td>0,7705</td><td>0,7059</td><td>0,8571</td><td>0,7742</td></tr>
-        <tr><td>Comitê Hard</td><td>0,8361</td><td>0,7647</td><td>0,9286</td><td>0,8387</td></tr>
-        <tr><td>Comitê Soft</td><td>0,8361</td><td>0,7500</td><td>0,9643</td><td>0,8438</td></tr>
+        <tr>
+            <th>Modelo</th>
+            <th>Acurácia</th>
+            <th>Precisão</th>
+            <th>Recall</th>
+            <th>F1</th>
+        </tr>
+        <tr>
+            <td>KNN</td>
+            <td>0.8852</td>
+            <td>0.8000</td>
+            <td>1.0000</td>
+            <td>0.8889</td>
+        </tr>
+        <tr>
+            <td>Naive Bayes</td>
+            <td>0.8689</td>
+            <td>0.7941</td>
+            <td>0.9643</td>
+            <td>0.8710</td>
+        </tr>
+        <tr>
+            <td>SVM</td>
+            <td>0.8525</td>
+            <td>0.8065</td>
+            <td>0.8929</td>
+            <td>0.8475</td>
+        </tr>
+        <tr>
+            <td>Rede Neural MLP</td>
+            <td>0.8525</td>
+            <td>0.7714</td>
+            <td>0.9643</td>
+            <td>0.8571</td>
+        </tr>
+        <tr>
+            <td>Árvore de Decisão</td>
+            <td>0.7705</td>
+            <td>0.7059</td>
+            <td>0.8571</td>
+            <td>0.7742</td>
+        </tr>
+        <tr>
+            <td>Comitê Hard Voting</td>
+            <td>0.8361</td>
+            <td>0.7647</td>
+            <td>0.9286</td>
+            <td>0.8387</td>
+        </tr>
+        <tr>
+            <td>Comitê Soft Voting</td>
+            <td>0.8361</td>
+            <td>0.7500</td>
+            <td>0.9643</td>
+            <td>0.8438</td>
+        </tr>
     </table>
 </section>
 
 <section>
     <h2>8. Discussão</h2>
     <ul>
-        <li><strong>Melhor modelo individual:</strong> KNN (acurácia 0,8852).</li>
-        <li>Comitês não superaram o KNN em acurácia, mas apresentaram maior robustez.</li>
-        <li>Comitê Soft Voting obteve o maior recall (0,9643).</li>
-        <li>Importante em saúde: minimizar falsos negativos.</li>
+        <li>O comitê de classificadores combina as predições de cinco algoritmos distintos.</li>
+        <li>A comparação das métricas permite observar se o ensemble supera os modelos individuais.</li>
+        <li>KNN é simples e interpretável, mas sensível à escala e ao número de vizinhos.</li>
+        <li>Naive Bayes assume independência entre features e funciona bem com poucos dados.</li>
+        <li>SVM busca a melhor margem de separação e é robusto em espaços de alta dimensão.</li>
+        <li>MLP captura relações não lineares, mas exige ajuste cuidadoso de hiperparâmetros.</li>
+        <li>Árvore de Decisão é altamente interpretável, mas pode sofrer overfitting.</li>
+        <li>A escolha entre hard voting e soft voting depende da confiabilidade das probabilidades estimadas.</li>
     </ul>
 </section>
 
